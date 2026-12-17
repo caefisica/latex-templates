@@ -10,9 +10,9 @@
       [Primer autor\ Instituto 1],
       [Segundo autor\ Instituto 2],
     ),
-    institution: [CAE Física],
+    institution: [\@caefisica],
     date: datetime.today(),
-    logo: image("figures/cae.png", height: 1.5em),
+    logo: image("figures/caefisica.png", height: 1.5em),
   ),
 )
 #show: caefisica-styles

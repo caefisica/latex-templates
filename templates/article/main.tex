@@ -1,17 +1,18 @@
-% Research article with numbered (APS style) references.
+% Research article. The bibliography style is a package option:
+%   [apa]  author-year references (default)
+%   [aps]  numbered references + line numbers for peer review
 % The document language rides on the class options: babel reads `spanish`
 % from the global options, so swap it for `english` to get an English
 % document with the same template.
 \documentclass[a4paper,11pt,spanish]{article}
-\usepackage{../../lib/caefisica-article}
+\usepackage[apa]{../../lib/caefisica-article}
 
 \title{Formato de Artículo de Investigación}
-\author{César Jiménez\\
+\author{Primer Autor\\
  Universidad Nacional Mayor de San Marcos \\
-\emph{cjimenezt@unmsm.edu.pe}\\}
+\emph{autor@unmsm.edu.pe}\\}
 
 \begin{document}
-\linenumbers{} % Comment out once the article is accepted.
 \maketitle{}
 
 \begin{abstract} \noindent{}

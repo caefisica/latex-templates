@@ -1,43 +1,61 @@
-# Plantillas para física
+# Physics templates
 
-Plantillas de documentos para estudiantes de física, en LaTeX y en Typst.
-Usa LaTeX cuando la revista o la universidad lo exija (arXiv, revtex, la
-tesis de la UNMSM); usa Typst para presentaciones e informes, donde
-compila al instante y los errores se entienden.
+Document templates for physics students, in LaTeX and in Typst.
+Use LaTeX when a journal or university requires it (arXiv, revtex, the
+UNMSM thesis class); use Typst for presentations and reports, where it
+compiles instantly and its errors are readable.
 
-## Uso
+Every template works in any document language. In LaTeX, the language is
+a class option (`spanish`, `english`) that `babel` picks up; in Typst it
+is `set text(lang: "...")`. The demo content ships in Spanish because
+that is what most users write.
 
-Cada carpeta de `latex/` y `typst/` es una plantilla. Copia la carpeta y
-parte de su `main.tex` o `main.typ`, que compila tal cual.
+## Usage
 
-- **LaTeX**: compila con `latexmk -pdf main.tex` o abre el repositorio en
-  el [devcontainer](.devcontainer/devcontainer.json) incluido.
-- **Typst**: compila con `typst compile main.typ`, o pega la carpeta en
-  un proyecto nuevo de [typst.app](https://typst.app).
+Each directory under `latex/` and `typst/` is a template. Copy the
+directory and start from its `main.tex` or `main.typ`, which compiles as
+shipped.
 
-## Plantillas en Typst
+- **LaTeX**: compile with `latexmk -pdf main.tex`, or open the repo in
+  the included [devcontainer](.devcontainer/devcontainer.json).
+- **Typst**: run `typst compile --root . <template>/main.typ` from the
+  repo root, or paste the template folder into a new
+  [typst.app](https://typst.app) project.
 
-| Presentación | Informe de laboratorio |
+Templates share code through `latex/lib/` and `typst/lib/` — keep those
+folders next to the template (the relative imports need them). The
+article templates build on [`latex/lib/cae-article.sty`](latex/lib/cae-article.sty),
+the shared preamble: geometry, fonts, math and table packages,
+`lineno`, and link colors. Adding a new article variant means a
+`main.tex` with the shared `\usepackage` line plus its own
+bibliography style.
+
+## Typst templates
+
+| Presentation | Lab report |
 | :---: | :---: |
-| ![Presentación cae](previews/typst/presentaciones/cae.png) | ![Informe de laboratorio](previews/typst/informes/laboratorio.png) |
-| [`typst/presentaciones/cae`](typst/presentaciones/cae) | [`typst/informes/laboratorio`](typst/informes/laboratorio) |
-| Diapositivas 16:9 con el tema del CAE, sobre [touying](https://typst.app/universe/package/touying). | Informe con secciones numeradas, ecuaciones y tablas. |
+| ![cae presentation](previews/typst/presentations/cae.png) | ![Lab report](previews/typst/reports/lab-report.png) |
+| [`typst/presentations/cae`](typst/presentations/cae) | [`typst/reports/lab-report`](typst/reports/lab-report) |
+| 16:9 slides in the CAE theme, built on [touying](https://typst.app/universe/package/touying). | Report with numbered sections, equations and tables. |
 
-## Plantillas en LaTeX
+Shared palette and box components live in
+[`typst/lib/cae.typ`](typst/lib/cae.typ).
 
-| Presentación CAE | Presentación LA-CoNGA | Notas NotesTeX |
+## LaTeX templates
+
+| CAE presentation | LA-CoNGA presentation | NotesTeX notes |
 | :---: | :---: | :---: |
-| ![Beamer cae](previews/latex/beamer/cae.png) | ![Beamer LA-CoNGA](previews/latex/beamer/laconga.png) | ![NotesTeX](previews/latex/internas/notestex.png) |
-| [`latex/beamer/cae`](latex/beamer/cae) | [`latex/beamer/laconga`](latex/beamer/laconga) | [`latex/internas/notestex`](latex/internas/notestex) |
-| Tema beamer del CAE con bloques y cajas propias. | Tema beamer del proyecto LA-CoNGA. | Apuntes con notas al margen (uso interno). |
+| ![cae beamer](previews/latex/presentations/cae.png) | ![LA-CoNGA beamer](previews/latex/presentations/laconga.png) | ![NotesTeX](previews/latex/internal/notestex.png) |
+| [`latex/presentations/cae`](latex/presentations/cae) | [`latex/presentations/laconga`](latex/presentations/laconga) | [`latex/internal/notestex`](latex/internal/notestex) |
+| CAE beamer theme with custom blocks and alert boxes. | Beamer theme from the LA-CoNGA project. | Margin-note style notes (internal use). |
 
-| Tesis UNMSM | Artículo APA | Artículo APS | Artículo básico |
-| :---: | :---: | :---: | :---: |
-| ![Tesis](previews/latex/articulos/tesis.png) | ![APA](previews/latex/articulos/apa.png) | ![APS](previews/latex/articulos/aps.png) | ![Básico](previews/latex/articulos/basico.png) |
-| [`latex/articulos/tesis`](latex/articulos/tesis) | [`latex/articulos/apa`](latex/articulos/apa) | [`latex/articulos/aps`](latex/articulos/aps) | [`latex/articulos/basico`](latex/articulos/basico) |
-| Clase `Thesis` de la Facultad de Ciencias Físicas, con capítulos y anexos. | Formato APA con bibliografía. | Formato APS con bibliografía. | Artículo mínimo para empezar. |
+| UNMSM thesis | Article, APA style | Article, APS style |
+| :---: | :---: | :---: |
+| ![Thesis](previews/latex/articles/thesis.png) | ![APA](previews/latex/articles/apa.png) | ![APS](previews/latex/articles/aps.png) |
+| [`latex/articles/thesis`](latex/articles/thesis) | [`latex/articles/apa`](latex/articles/apa) | [`latex/articles/aps`](latex/articles/aps) |
+| `Thesis` class from the Faculty of Physical Sciences, with chapters and appendices. | Author-year references and dual abstract. | Numbered references and line numbers for review. |
 
-Las imágenes de esta página las regenera el flujo
-[`previews.yml`](.github/workflows/previews.yml) cada vez que cambia
-`master`; el mismo flujo compila todas las plantillas en cada pull
+The images above are regenerated by the
+[`previews.yml`](.github/workflows/previews.yml) workflow on every push
+to `master`; the same workflow compiles every template on each pull
 request.

@@ -1,5 +1,5 @@
 {
-    "name": "PlantillasLaTeX",
+    "name": "PhysicsTemplates",
     "image": "ghcr.io/caefisica/devcontainers/latex-full:master",
     "customizations": {
         "vscode": {

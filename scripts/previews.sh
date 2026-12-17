@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Compila cada plantilla (latex/**/main.tex, typst/**/main.typ) y guarda
-# la primera página del PDF como PNG en previews/, replicando la ruta de
-# la plantilla. Requiere tectonic o latexmk, typst y pdftoppm.
+# Compiles every template (latex/**/main.tex, typst/**/main.typ) and
+# saves the first page of each PDF as a PNG under previews/, mirroring
+# the template's path. Requires tectonic or latexmk, typst and pdftoppm.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -16,7 +16,8 @@ find latex typst \( -name 'main.tex' -o -name 'main.typ' \) | sort | while IFS= 
         (cd "$d" && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex)
       fi
       ;;
-    *.typ) typst compile "$f" "$d/main.pdf" ;;
+    # --root . lets templates import the shared typst/lib/ helpers.
+    *.typ) typst compile --root . "$f" "$d/main.pdf" ;;
   esac
   mkdir -p "previews/$(dirname "$d")"
   pdftoppm -png -r 60 -f 1 -l 1 -singlefile "$d/main.pdf" "previews/$d"

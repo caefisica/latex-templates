@@ -10,12 +10,12 @@ permissions:
   contents: write
 
 jobs:
-  compilar:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Instalar tectonic
+      - name: Install tectonic
         run: |
           curl -sL -o /tmp/tectonic.tar.gz "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz"
           sudo tar xzf /tmp/tectonic.tar.gz -C /usr/local/bin
@@ -24,19 +24,19 @@ jobs:
         with:
           typst-version: 'v0.13.1'
 
-      - name: Instalar poppler
+      - name: Install poppler
         run: sudo apt-get install -y -qq poppler-utils
 
-      - name: Compilar plantillas y generar previews
+      - name: Compile templates and generate previews
         run: bash scripts/previews.sh
 
-      - name: Publicar previews en master
+      - name: Commit regenerated previews on master
         if: github.ref == 'refs/heads/master'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add previews
           if ! git diff --cached --quiet; then
-            git commit -m "chore: regenerar previews"
+            git commit -m "chore: regenerate previews"
             git push
           fi

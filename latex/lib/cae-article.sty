@@ -1,0 +1,23 @@
+% Shared preamble for the CAE article templates.
+%
+% Usage:
+%   \documentclass[a4paper,11pt,spanish]{article}
+%   \usepackage{../../lib/cae-article}
+%
+% The document language rides on the class options (spanish, english,
+% ...): babel picks it up automatically, so this package stays
+% language-agnostic and the same templates work in either language.
+\ProvidesPackage{cae-article}[2026-12-17 CAE article base preamble]
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{babel}
+\RequirePackage{latexsym}
+\RequirePackage{amsmath}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{lineno}
+\RequirePackage{geometry}
+\geometry{left=22mm, right=22mm, top=22mm, bottom=22mm}
+\linespread{1.2}
+\RequirePackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}

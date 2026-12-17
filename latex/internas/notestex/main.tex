@@ -1,5 +1,9 @@
 \documentclass[10pt]{article}
 \usepackage{NotesTeXV3,lipsum}
+\usepackage{transparent}
+% transparent.sty solo funciona con pdfTeX; bajo otros motores el comando
+% queda sin definir y \maketitle falla.
+\providecommand{\transparent}[1]{}
 %\usepackage{showframe}
 
 \begin{document}

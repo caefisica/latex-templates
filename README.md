@@ -1,60 +1,57 @@
-# Physics templates
+# LaTeX templates
 
-Document templates for physics students. Each template is a design, not
-a toolchain: the same template is available in **LaTeX** and **Typst**
-whenever both implementations exist, and they render the same document.
+[![previews](https://github.com/caefisica/latex-templates/actions/workflows/previews.yml/badge.svg)](https://github.com/caefisica/latex-templates/actions/workflows/previews.yml)
 
-Use LaTeX when a journal or university requires it (arXiv, revtex, the
-UNMSM thesis class); use Typst for presentations and reports, where it
-compiles instantly and its errors are readable.
+Document templates for physics students, by
+[@caefisica](https://github.com/caefisica). Each design ships in LaTeX
+and Typst — same look, both toolchains.
+
+![Templates rendered](previews/hero.png)
+
+## Get Started
+
+Pick a design below, copy its folder, and write from `main.tex` or
+`main.typ`. Every template compiles as shipped.
+
+- **LaTeX** — `latexmk -pdf main.tex`, or open the repo in the included
+  [devcontainer](.devcontainer/devcontainer.json).
+- **Typst** — `typst compile --root . templates/<name>/main.typ` from
+  the repo root, or paste the folder into a new
+  [typst.app](https://typst.app) project.
 
 ## Catalogue
 
-| CAE presentation | LA-CoNGA presentation | Lab report |
+| @caefisica slides | LA-CoNGA slides | Lab report |
 | :---: | :---: | :---: |
 | ![caefisica](previews/caefisica.png) | ![laconga](previews/laconga.png) | ![lab-report](previews/lab-report.png) |
-| `templates/caefisica` | `templates/laconga` | `templates/lab-report` |
-| [LaTeX](templates/caefisica/main.tex) · [Typst](templates/caefisica/main.typ) | [LaTeX](templates/laconga/main.tex) | [LaTeX](templates/lab-report/main.tex) · [Typst](templates/lab-report/main.typ) |
-| 16:9 slides in the caefisica theme: custom blocks, alert boxes and code listings. | Beamer theme from the LA-CoNGA project. | Course lab report: numbered sections, equations and tables. |
+| [LaTeX](templates/caefisica/main.tex) · [Typst](templates/caefisica/main.typ) | [LaTeX](templates/laconga/main.tex) · [Typst](templates/laconga/main.typ) | [LaTeX](templates/lab-report/main.tex) · [Typst](templates/lab-report/main.typ) |
+| 16:9 slides in the @caefisica theme: custom blocks, alert boxes and code listings. | Beamer theme from the LA-CoNGA project, built on swappable slide backgrounds. | Course lab report: numbered sections, equations and tables. |
 
 | UNMSM thesis | Article (APA / APS) | NotesTeX notes |
 | :---: | :---: | :---: |
 | ![thesis](previews/thesis.png) | ![article](previews/article.png) | ![notestex](previews/notestex.png) |
-| `templates/thesis` | `templates/article` | `templates/notestex` |
-| [LaTeX](templates/thesis/main.tex) | [LaTeX](templates/article/main.tex) | [LaTeX](templates/notestex/main.tex) |
-| `Thesis` class from the Faculty of Physical Sciences, with chapters and appendices. | Switch APA (author-year) / APS (numbered) references with a package option. | Margin-note style notes (internal use). |
+| [LaTeX](templates/thesis/main.tex) · [Typst](templates/thesis/main.typ) | [LaTeX](templates/article/main.tex) · [Typst](templates/article/main.typ) | [LaTeX](templates/notestex/main.tex) · [Typst](templates/notestex/main.typ) |
+| `Thesis` class from the Faculty of Physical Sciences: title page, chapters and appendices. | Switch APA (author-year) / APS (numbered) references with one line. | Margin-note style notes (internal use). |
 
-Not every design exists in both toolchains yet — the thesis is
-submission-mandated LaTeX, and `laconga` and `notestex` still need their
-Typst ports. Missing implementations are open contributions; the
-catalogue above lists exactly what exists.
+## LaTeX or Typst?
 
-## Usage
+Use LaTeX when a journal or university requires it (arXiv, revtex, the
+UNMSM thesis class). Use Typst for presentations and reports — it
+compiles instantly and its errors are readable.
 
-Each directory under `templates/` is one design. Copy the directory and
-start from its `main.tex` or `main.typ` — both compile as shipped, and
-both read the same `figures/` and `code/` assets in the folder.
-
-- **LaTeX**: compile with `latexmk -pdf main.tex`, or open the repo in
-  the included [devcontainer](.devcontainer/devcontainer.json).
-- **Typst**: run `typst compile --root . templates/<name>/main.typ` from
-  the repo root, or paste the template folder into a new
-  [typst.app](https://typst.app) project.
-
-Every template works in any document language. In LaTeX, the language is
-a class option (`spanish`, `english`) that `babel` picks up; in Typst it
-is `set text(lang: "...")`. The demo content ships in Spanish because
-that is what most users write.
+Every template works in any document language: a class option in LaTeX
+(`spanish`, `english`), `set text(lang: "...")` in Typst. The demo
+content ships in Spanish because that is what most users write.
 
 ## Shared framework
 
 Shared code lives in `lib/`:
 
-- [`lib/caefisica-article.sty`](lib/caefisica-article.sty) — the common
-  article preamble (geometry, fonts, math and table packages, `lineno`,
-  link colors, the brand palette). `apa`, `aps` and `lab-report`'s LaTeX
-  versions build on it; a new article variant is a `main.tex` with the
-  shared `\usepackage` plus its own bibliography style.
+- [`lib/caefisica-article.sty`](lib/caefisica-article.sty) — common
+  article preamble (geometry, math, tables, `lineno`, link colors,
+  brand palette). `article` and `lab-report` build on it; a new variant
+  is a `main.tex` with the shared `\usepackage` plus its bibliography
+  style.
 - [`lib/caefisica.typ`](lib/caefisica.typ) — the palette and the
   `info-box`, `equation-box`, `alert-box` and `include-code` components
   used by the Typst templates.

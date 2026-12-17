@@ -1,5 +1,5 @@
-// "cae" Typst theme, ported from the beamer template in
-// latex/presentations/cae. Built on touying's `university` theme:
+// "@caefisica" Typst theme, ported from the beamer template in
+// templates/caefisica/main.tex. Built on touying's `university` theme:
 // https://typst.app/universe/package/touying
 //
 // Usage:
@@ -7,7 +7,7 @@
 //   #show: caefisica-theme.with(config-info(
 //     title: [Un título interesante],
 //     author: [Primer autor],
-//     institution: [CAE Física],
+//     institution: [\@caefisica],
 //   ))
 //   #show: caefisica-styles
 //   #title-slide()

@@ -1,5 +1,5 @@
 {
-    "name": "PhysicsTemplates",
+    "name": "LaTeX Templates",
     "image": "ghcr.io/caefisica/devcontainers/latex-full:master",
     "customizations": {
         "vscode": {
@@ -29,18 +29,18 @@
                         ]
                     },
                     {
-                        "name": "${{ templateOption.latexEngine }} -> biber -> ${{ templateOption.latexEngine }}* 2",
+                        "name": "pdflatex -> biber -> pdflatex* 2",
                         "tools": [
-                            "${{ templateOption.latexEngine }}",
+                            "pdflatex",
                             "biber",
-                            "${{ templateOption.latexEngine }}",
-                            "${{ templateOption.latexEngine }}"
+                            "pdflatex",
+                            "pdflatex"
                         ]
                     }
                 ],
                 "latex-workshop.latex.tools": [
                     {
-                        "name": "${{ templateOption.latexEngine }}",
+                        "name": "pdflatex",
                         "command": "latexmk",
                         "args": [
                             "--shell-escape",
@@ -100,6 +100,5 @@
             "username": "vscode",
             "upgradePackages": true
         }
-    },
-    "postStartCommand": "tlmgr install ${{ templateOption.latexEngine }}"
+    }
 }

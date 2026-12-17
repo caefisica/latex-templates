@@ -17,19 +17,12 @@ compiles instantly and its errors are readable.
 | [LaTeX](templates/caefisica/main.tex) · [Typst](templates/caefisica/main.typ) | [LaTeX](templates/laconga/main.tex) | [LaTeX](templates/lab-report/main.tex) · [Typst](templates/lab-report/main.typ) |
 | 16:9 slides in the caefisica theme: custom blocks, alert boxes and code listings. | Beamer theme from the LA-CoNGA project. | Course lab report: numbered sections, equations and tables. |
 
-| UNMSM thesis | Article, APA style | Article, APS style |
+| UNMSM thesis | Article (APA / APS) | NotesTeX notes |
 | :---: | :---: | :---: |
-| ![thesis](previews/thesis.png) | ![apa](previews/apa.png) | ![aps](previews/aps.png) |
-| `templates/thesis` | `templates/apa` | `templates/aps` |
-| [LaTeX](templates/thesis/main.tex) | [LaTeX](templates/apa/main.tex) | [LaTeX](templates/aps/main.tex) |
-| `Thesis` class from the Faculty of Physical Sciences, with chapters and appendices. | Author-year references and dual abstract. | Numbered references and line numbers for review. |
-
-| NotesTeX notes |
-| :---: |
-| ![notestex](previews/notestex.png) |
-| `templates/notestex` |
-| [LaTeX](templates/notestex/main.tex) |
-| Margin-note style notes (internal use). |
+| ![thesis](previews/thesis.png) | ![article](previews/article.png) | ![notestex](previews/notestex.png) |
+| `templates/thesis` | `templates/article` | `templates/notestex` |
+| [LaTeX](templates/thesis/main.tex) | [LaTeX](templates/article/main.tex) | [LaTeX](templates/notestex/main.tex) |
+| `Thesis` class from the Faculty of Physical Sciences, with chapters and appendices. | Switch APA (author-year) / APS (numbered) references with a package option. | Margin-note style notes (internal use). |
 
 Not every design exists in both toolchains yet — the thesis is
 submission-mandated LaTeX, and `laconga` and `notestex` still need their

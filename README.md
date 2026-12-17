@@ -1,61 +1,76 @@
 # Physics templates
 
-Document templates for physics students, in LaTeX and in Typst.
+Document templates for physics students. Each template is a design, not
+a toolchain: the same template is available in **LaTeX** and **Typst**
+whenever both implementations exist, and they render the same document.
+
 Use LaTeX when a journal or university requires it (arXiv, revtex, the
 UNMSM thesis class); use Typst for presentations and reports, where it
 compiles instantly and its errors are readable.
+
+## Catalogue
+
+| CAE presentation | LA-CoNGA presentation | Lab report |
+| :---: | :---: | :---: |
+| ![caefisica](previews/caefisica.png) | ![laconga](previews/laconga.png) | ![lab-report](previews/lab-report.png) |
+| `templates/caefisica` | `templates/laconga` | `templates/lab-report` |
+| [LaTeX](templates/caefisica/main.tex) · [Typst](templates/caefisica/main.typ) | [LaTeX](templates/laconga/main.tex) | [LaTeX](templates/lab-report/main.tex) · [Typst](templates/lab-report/main.typ) |
+| 16:9 slides in the caefisica theme: custom blocks, alert boxes and code listings. | Beamer theme from the LA-CoNGA project. | Course lab report: numbered sections, equations and tables. |
+
+| UNMSM thesis | Article, APA style | Article, APS style |
+| :---: | :---: | :---: |
+| ![thesis](previews/thesis.png) | ![apa](previews/apa.png) | ![aps](previews/aps.png) |
+| `templates/thesis` | `templates/apa` | `templates/aps` |
+| [LaTeX](templates/thesis/main.tex) | [LaTeX](templates/apa/main.tex) | [LaTeX](templates/aps/main.tex) |
+| `Thesis` class from the Faculty of Physical Sciences, with chapters and appendices. | Author-year references and dual abstract. | Numbered references and line numbers for review. |
+
+| NotesTeX notes |
+| :---: |
+| ![notestex](previews/notestex.png) |
+| `templates/notestex` |
+| [LaTeX](templates/notestex/main.tex) |
+| Margin-note style notes (internal use). |
+
+Not every design exists in both toolchains yet — the thesis is
+submission-mandated LaTeX, and `laconga` and `notestex` still need their
+Typst ports. Missing implementations are open contributions; the
+catalogue above lists exactly what exists.
+
+## Usage
+
+Each directory under `templates/` is one design. Copy the directory and
+start from its `main.tex` or `main.typ` — both compile as shipped, and
+both read the same `figures/` and `code/` assets in the folder.
+
+- **LaTeX**: compile with `latexmk -pdf main.tex`, or open the repo in
+  the included [devcontainer](.devcontainer/devcontainer.json).
+- **Typst**: run `typst compile --root . templates/<name>/main.typ` from
+  the repo root, or paste the template folder into a new
+  [typst.app](https://typst.app) project.
 
 Every template works in any document language. In LaTeX, the language is
 a class option (`spanish`, `english`) that `babel` picks up; in Typst it
 is `set text(lang: "...")`. The demo content ships in Spanish because
 that is what most users write.
 
-## Usage
+## Shared framework
 
-Each directory under `latex/` and `typst/` is a template. Copy the
-directory and start from its `main.tex` or `main.typ`, which compiles as
-shipped.
+Shared code lives in `lib/`:
 
-- **LaTeX**: compile with `latexmk -pdf main.tex`, or open the repo in
-  the included [devcontainer](.devcontainer/devcontainer.json).
-- **Typst**: run `typst compile --root . <template>/main.typ` from the
-  repo root, or paste the template folder into a new
-  [typst.app](https://typst.app) project.
+- [`lib/caefisica-article.sty`](lib/caefisica-article.sty) — the common
+  article preamble (geometry, fonts, math and table packages, `lineno`,
+  link colors, the brand palette). `apa`, `aps` and `lab-report`'s LaTeX
+  versions build on it; a new article variant is a `main.tex` with the
+  shared `\usepackage` plus its own bibliography style.
+- [`lib/caefisica.typ`](lib/caefisica.typ) — the palette and the
+  `info-box`, `equation-box`, `alert-box` and `include-code` components
+  used by the Typst templates.
 
-Templates share code through `latex/lib/` and `typst/lib/` — keep those
-folders next to the template (the relative imports need them). The
-article templates build on [`latex/lib/cae-article.sty`](latex/lib/cae-article.sty),
-the shared preamble: geometry, fonts, math and table packages,
-`lineno`, and link colors. Adding a new article variant means a
-`main.tex` with the shared `\usepackage` line plus its own
-bibliography style.
+Keep `lib/` next to `templates/` — the relative imports need it.
 
-## Typst templates
-
-| Presentation | Lab report |
-| :---: | :---: |
-| ![cae presentation](previews/typst/presentations/cae.png) | ![Lab report](previews/typst/reports/lab-report.png) |
-| [`typst/presentations/cae`](typst/presentations/cae) | [`typst/reports/lab-report`](typst/reports/lab-report) |
-| 16:9 slides in the CAE theme, built on [touying](https://typst.app/universe/package/touying). | Report with numbered sections, equations and tables. |
-
-Shared palette and box components live in
-[`typst/lib/cae.typ`](typst/lib/cae.typ).
-
-## LaTeX templates
-
-| CAE presentation | LA-CoNGA presentation | NotesTeX notes |
-| :---: | :---: | :---: |
-| ![cae beamer](previews/latex/presentations/cae.png) | ![LA-CoNGA beamer](previews/latex/presentations/laconga.png) | ![NotesTeX](previews/latex/internal/notestex.png) |
-| [`latex/presentations/cae`](latex/presentations/cae) | [`latex/presentations/laconga`](latex/presentations/laconga) | [`latex/internal/notestex`](latex/internal/notestex) |
-| CAE beamer theme with custom blocks and alert boxes. | Beamer theme from the LA-CoNGA project. | Margin-note style notes (internal use). |
-
-| UNMSM thesis | Article, APA style | Article, APS style |
-| :---: | :---: | :---: |
-| ![Thesis](previews/latex/articles/thesis.png) | ![APA](previews/latex/articles/apa.png) | ![APS](previews/latex/articles/aps.png) |
-| [`latex/articles/thesis`](latex/articles/thesis) | [`latex/articles/apa`](latex/articles/apa) | [`latex/articles/aps`](latex/articles/aps) |
-| `Thesis` class from the Faculty of Physical Sciences, with chapters and appendices. | Author-year references and dual abstract. | Numbered references and line numbers for review. |
+## Previews
 
 The images above are regenerated by the
 [`previews.yml`](.github/workflows/previews.yml) workflow on every push
-to `master`; the same workflow compiles every template on each pull
-request.
+to `master`; the same workflow compiles every implementation on each
+pull request.

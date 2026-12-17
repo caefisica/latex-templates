@@ -48,8 +48,8 @@ build/
 *.fdb_latexmk
 *.xml
 *.pdf
-!latex/**/images/*.pdf
-!latex/**/Figuras/*.pdf
+!templates/**/images/*.pdf
+!templates/**/figures/*.pdf
 *.fls
 *.bcf
 *.pyg

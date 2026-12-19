@@ -4,7 +4,7 @@
 // that extends into the margin. Powered by the `marginalia` package.
 #import "@preview/marginalia:0.3.1" as marginalia
 #import "@preview/marginalia:0.3.1": note, notecounter, notefigure, wideblock
-#import "@preview/hydra:0.6.2": hydra
+#import "@preview/hydra:0.6.3": hydra
 
 // Margin geometry mirrors NotesTeX.sty: letter paper, note column
 // ~20% of paperwidth on the right, 62% text column.

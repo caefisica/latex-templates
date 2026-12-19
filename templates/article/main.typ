@@ -117,8 +117,8 @@ $ A = integral_a^b f(x) d x $ <eq-4>
 La ecuación de Schrodinger $hat(H) Psi = E Psi$ es una ecuación de
 valores propios.
 
-$ i planck.reduce (partial) / (partial t) |Psi(t)angle.r
-  = H |Psi(t)angle.r $
+$ i planck (partial) / (partial t) |Psi(t)chevron.r
+  = H |Psi(t)chevron.r $
 
 = Conclusiones
 

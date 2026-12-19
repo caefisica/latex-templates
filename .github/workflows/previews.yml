@@ -41,15 +41,18 @@ jobs:
             echo "previews unchanged"
             exit 0
           fi
-          additions=$(for f in previews/*.png; do
-            printf '{path: "%s", contents: "%s"},' "$f" "$(base64 -w0 "$f")"
-          done)
-          gh api graphql -f query="mutation {
-            createCommitOnBranch(input: {
-              branch: {repositoryNameWithOwner: \"$GITHUB_REPOSITORY\",
-                       branchName: \"master\"},
-              message: {headline: \"chore: regenerate previews\"},
-              expectedHeadOid: \"$(git rev-parse HEAD)\",
-              fileChanges: {additions: [${additions%,}]}
-            }) { commit { oid } }
-          }"
+          # The images go through stdin: one argv string is capped near 128 KB.
+          for f in previews/*.png; do
+            jq -n --arg path "$f" --rawfile contents <(base64 -w0 "$f") \
+              '{path: $path, contents: $contents}'
+          done | jq -s . > "$RUNNER_TEMP/additions.json"
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg oid "$(git rev-parse HEAD)" \
+            --slurpfile additions "$RUNNER_TEMP/additions.json" '{
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+              variables: {input: {
+                branch: {repositoryNameWithOwner: $repo, branchName: "master"},
+                message: {headline: "chore: regenerate previews"},
+                expectedHeadOid: $oid,
+                fileChanges: {additions: $additions[0]}
+              }}
+            }' | gh api graphql --input -

@@ -13,16 +13,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install tectonic
         run: |
-          curl -sL -o /tmp/tectonic.tar.gz "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.15.0/tectonic-0.15.0-x86_64-unknown-linux-musl.tar.gz"
+          curl -sL -o /tmp/tectonic.tar.gz "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz"
           sudo tar xzf /tmp/tectonic.tar.gz -C /usr/local/bin
 
-      - uses: typst-community/setup-typst@v4
+      - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
         with:
-          typst-version: 'v0.13.1'
+          typst-version: 'v0.15.1'
 
       - name: Install poppler
         run: sudo apt-get install -y -qq poppler-utils

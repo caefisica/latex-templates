@@ -12,7 +12,7 @@
 //   #show: caefisica-styles
 //   #title-slide()
 
-#import "@preview/touying:0.6.1": *
+#import "@preview/touying:0.8.1": *
 #import themes.university: slide, focus-slide, matrix-slide, university-theme
 #import "../../lib/caefisica.typ": *
 

@@ -2,7 +2,7 @@
 // (Facultad de Ciencias Físicas, Escuela Profesional de Física).
 // The document variables below are the Thesis.cls "edit document
 // variables" equivalents.
-#import "@preview/hydra:0.6.2": hydra
+#import "@preview/hydra:0.6.3": hydra
 
 #let univ-name = [Universidad Nacional Mayor de San Marcos]
 #let thesis-title = [Análisis de la Dinámica Hamiltoniana del Trompo en Coordenadas Generalizadas]

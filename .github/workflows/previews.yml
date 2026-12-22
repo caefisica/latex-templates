@@ -30,29 +30,8 @@ jobs:
       - name: Compile templates and generate previews
         run: bash scripts/previews.sh
 
-      # Committed through the GitHub API so the commit carries GitHub's
-      # signature — clones with merge.verifySignatures can pull it.
       - name: Commit regenerated previews on master
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if ! git status --porcelain previews | grep .; then
-            echo "previews unchanged"
-            exit 0
-          fi
-          # The images go through stdin: one argv string is capped near 128 KB.
-          for f in previews/*.png; do
-            jq -n --arg path "$f" --rawfile contents <(base64 -w0 "$f") \
-              '{path: $path, contents: $contents}'
-          done | jq -s . > "$RUNNER_TEMP/additions.json"
-          jq -n --arg repo "$GITHUB_REPOSITORY" --arg oid "$(git rev-parse HEAD)" \
-            --slurpfile additions "$RUNNER_TEMP/additions.json" '{
-              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
-              variables: {input: {
-                branch: {repositoryNameWithOwner: $repo, branchName: "master"},
-                message: {headline: "chore: regenerate previews"},
-                expectedHeadOid: $oid,
-                fileChanges: {additions: $additions[0]}
-              }}
-            }' | gh api graphql --input -
+        run: bash scripts/publish-previews.sh

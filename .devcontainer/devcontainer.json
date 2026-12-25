@@ -1,6 +1,6 @@
 {
     "name": "LaTeX Templates",
-    "image": "ghcr.io/caefisica/devcontainers/latex-full",
+    "image": "ghcr.io/caefisica/devcontainers/latex-standard",
     "customizations": {
         "vscode": {
             "extensions": [

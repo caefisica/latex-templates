@@ -1,11 +1,9 @@
 {
     "name": "LaTeX Templates",
-    "image": "ghcr.io/caefisica/devcontainers/latex-full:master",
+    "image": "ghcr.io/caefisica/devcontainers/latex-full",
     "customizations": {
         "vscode": {
             "extensions": [
-                "james-yu.latex-workshop",
-                "nvarner.typst-lsp",
                 "aaron-bond.better-comments",
                 "shardulm94.trailing-spaces",
                 "stkb.rewrap",
@@ -74,7 +72,7 @@
                 ],
                 // region chktex
                 "latex-workshop.linting.chktex.enabled": true,
-                "latex-workshop.linting.chktex.exec.path": "/usr/local/bin/chktex",
+                "latex-workshop.linting.chktex.exec.path": "chktex",
                 // endregion
                 // region latexindent
                 "latex-workshop.latexindent.enabled": true,
@@ -92,13 +90,6 @@
                 "latex-workshop.synctex.afterBuild.enabled": true
                 // endregion
             }
-        }
-    },
-    "features": {
-        "ghcr.io/devcontainers/features/common-utils": {
-            "installZsh": true,
-            "username": "vscode",
-            "upgradePackages": true
         }
     }
 }
